@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redação ENEM — IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   RESET & BASE
+══════════════════════════════════════ */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{height:100%;scroll-behavior:smooth;}
+body{min-height:100%;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;}
+
+:root{
+  --bg:#f5f2eb;
+  --paper:#fdfbf7;
+  --paper2:#f0ece2;
+  --paper3:#e8e2d6;
+  --border:#ddd6c8;
+  --border2:#c8bfb0;
+  --ink:#1a1812;
+  --muted:#7a7060;
+  --muted2:#a09880;
+  --accent:#b83a10;
+  --accent2:#d04010;
+  --gold:#a07020;
+  --green:#2a7a50;
+  --green2:#1a6040;
+  --blue:#1a5090;
+  --red:#b83010;
+}
+
+/* ══════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════ */
+.page-wrap{display:flex;flex-direction:column;min-height:100vh;}
+
+/* ══════════════════════════════════════
+   HEADER
+══════════════════════════════════════ */
+.r-header{
+  background:rgba(245,242,235,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:56px;position:sticky;top:0px;z-index:200;flex-shrink:0;
+}
+.r-logo{font-family:'Fraunces',serif;font-weight:700;font-size:19px;letter-spacing:-.3px;color:var(--ink);}
+.r-logo em{font-style:italic;color:var(--accent);}
+.r-nav{display:flex;gap:5px;}
+.r-nav-btn{
+  padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:600;
+  cursor:pointer;border:1px solid transparent;transition:.2s;
+  background:none;color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;
+}
+.r-nav-btn:hover{color:var(--ink);background:var(--paper2);}
+.r-nav-btn.active{color:var(--ink);background:var(--paper3);border-color:var(--border);}
+
+/* ══════════════════════════════════════
+   INNER + SECTIONS
+══════════════════════════════════════ */
+.r-inner{max-width:920px;margin:0 auto;padding:32px 24px 80px;width:100%;}
+.r-section{display:none;}
+.r-section.active{display:block;}
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+.r-hero{text-align:center;padding:44px 0 36px;border-bottom:1px solid var(--border);margin-bottom:36px;}
+.r-hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--paper3);border:1px solid var(--border);border-radius:100px;padding:5px 14px;font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:16px;}
+.r-hero-tag::before{content:'●';color:var(--accent);font-size:8px;}
+.r-hero h1{font-family:'Fraunces',serif;font-size:46px;font-weight:700;line-height:1.06;letter-spacing:-1.5px;margin-bottom:12px;}
+.r-hero h1 em{font-style:italic;color:var(--accent);}
+.r-hero p{font-size:15px;color:var(--muted);line-height:1.7;max-width:520px;margin:0 auto 28px;}
+.r-comp-pills{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;}
+.r-comp-pill{background:var(--paper3);border:1px solid var(--border2);border-radius:100px;padding:4px 12px;font-size:11px;font-weight:600;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+
+/* ══════════════════════════════════════
+   THEME CARD
+══════════════════════════════════════ */
+.theme-card{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:22px;box-shadow:0 2px 20px rgba(13,13,20,.06);}
+.theme-card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+.theme-label{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);}
+.gen-btn{display:flex;align-items:center;gap:7px;padding:9px 18px;background:var(--ink);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;font-family:'Plus Jakarta Sans',sans-serif;}
+.gen-btn:hover{background:#1e1e2e;transform:translateY(-1px);}
+.gen-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.spin{animation:rspin 1s linear infinite;}
+@keyframes rspin{to{transform:rotate(360deg);}}
+
+.theme-display{min-height:110px;display:flex;flex-direction:column;justify-content:center;}
+.theme-title{font-family:'Fraunces',serif;font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.4px;margin-bottom:10px;color:var(--ink);}
+.theme-context{font-size:13.5px;color:var(--muted);line-height:1.75;margin-bottom:14px;}
+.theme-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;}
+.theme-tag{background:var(--paper2);border:1px solid var(--border);padding:3px 10px;border-radius:4px;font-size:11px;color:var(--muted);font-weight:500;}
+
+/* Motivation boxes */
+.motiv-section-title{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:7px;}
+.motiv-section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+.motiv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:10px;}
+.motiv-box{background:var(--paper2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-size:13px;color:var(--ink);line-height:1.72;position:relative;}
+.motiv-box::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;border-radius:4px 0 0 4px;background:var(--accent);}
+.motiv-type{font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px;}
+.motiv-source{font-size:10.5px;color:var(--muted2);margin-top:8px;font-style:italic;}
+
+/* Angle suggestions */
+.angle-box{background:linear-gradient(135deg,#fff9f2,#fff5ea);border:1px solid #e8d5b8;border-radius:8px;padding:14px 16px;margin-top:12px;}
+.angle-box-title{font-size:11px;font-weight:700;color:var(--gold);margin-bottom:8px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.8px;}
+.angle-list{display:flex;flex-direction:column;gap:5px;}
+.angle-item{font-size:12.5px;color:var(--ink);display:flex;gap:7px;line-height:1.5;}
+.angle-item::before{content:'→';color:var(--accent);flex-shrink:0;font-weight:700;}
+
+.skeleton{background:linear-gradient(90deg,var(--paper2) 25%,var(--paper3) 50%,var(--paper2) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:4px;}
+@keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+
+/* Custom theme */
+.custom-theme-row{display:flex;gap:8px;margin-bottom:22px;}
+.custom-theme-row input{flex:1;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:13.5px;font-family:'Plus Jakarta Sans',sans-serif;background:var(--paper);color:var(--ink);outline:none;transition:.2s;}
+.custom-theme-row input:focus{border-color:var(--accent);}
+.custom-theme-btn{padding:10px 16px;background:var(--paper2);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);white-space:nowrap;font-family:'Plus Jakarta Sans',sans-serif;transition:.2s;}
+.custom-theme-btn:hover{background:var(--paper3);}
+
+/* Instructions */
+.r-instructions{background:linear-gradient(135deg,#fff9f0,#fff5e8);border:1px solid #e8d5b8;border-radius:12px;padding:22px 26px;margin-bottom:24px;}
+.r-instructions h3{font-family:'Fraunces',serif;font-size:15px;font-weight:600;margin-bottom:12px;color:var(--gold);}
+.r-instructions ul{padding-left:16px;}
+.r-instructions li{font-size:13px;color:var(--muted);line-height:1.8;}
+.r-instructions li strong{color:var(--ink);}
+
+/* Editor */
+.editor-wrap{background:var(--paper);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 2px 20px rgba(13,13,20,.07);margin-bottom:18px;}
+.editor-toolbar{display:flex;align-items:center;justify-content:space-between;padding:11px 18px;border-bottom:1px solid var(--border);background:var(--paper2);}
+.editor-label{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);}
+.word-counter{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);transition:.2s;}
+.word-counter.ok{color:var(--green);}
+.word-counter.warn{color:var(--gold);}
+.word-counter.bad{color:var(--red);}
+.editor-textarea{width:100%;min-height:380px;resize:vertical;border:none;outline:none;padding:26px 30px;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;line-height:1.9;color:var(--ink);background:var(--paper);scrollbar-width:thin;}
+.editor-textarea::placeholder{color:var(--muted2);}
+.editor-footer{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--border);background:var(--paper2);flex-wrap:wrap;gap:10px;}
+.char-info{font-size:12px;color:var(--muted2);}
+.submit-btn{display:flex;align-items:center;gap:9px;padding:12px 24px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer;transition:.2s;font-family:'Plus Jakarta Sans',sans-serif;box-shadow:0 2px 12px rgba(184,58,16,.28);}
+.submit-btn:hover{background:var(--accent2);transform:translateY(-1px);}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none;}
+
+/* ══════════════════════════════════════
+   LOADING
+══════════════════════════════════════ */
+.r-loading{display:none;text-align:center;padding:70px 24px;}
+.r-loading.show{display:block;}
+.r-loading-circle{width:64px;height:64px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--accent);animation:rspin 1.2s linear infinite;margin:0 auto 22px;}
+.r-loading-title{font-family:'Fraunces',serif;font-size:20px;font-weight:600;margin-bottom:8px;}
+.r-loading-sub{font-size:13.5px;color:var(--muted);margin-bottom:22px;}
+.r-steps{display:flex;flex-direction:column;gap:7px;max-width:300px;margin:0 auto;}
+.r-step{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted2);padding:7px 12px;background:var(--paper2);border-radius:6px;border:1px solid var(--border);}
+.r-step.active{color:var(--ink);background:var(--paper);border-color:var(--accent);}
+.r-step.done{color:var(--green);background:#f0faf4;border-color:#b8e0c8;}
+.step-dot{width:7px;height:7px;border-radius:50%;background:var(--border2);flex-shrink:0;}
+.r-step.active .step-dot{background:var(--accent);animation:rpulse 1s ease infinite;}
+.r-step.done .step-dot{background:var(--green);}
+@keyframes rpulse{0%,100%{transform:scale(1);}50%{transform:scale(1.4);}}
+
+/* ══════════════════════════════════════
+   RESULT
+══════════════════════════════════════ */
+.r-result{display:none;}
+.r-result.show{display:block;}
+.res-header{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:20px;box-shadow:0 2px 20px rgba(13,13,20,.07);position:relative;overflow:hidden;}
+.res-header::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--gold));}
+.res-header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:22px;flex-wrap:wrap;}
+.res-title{font-family:'Fraunces',serif;font-size:20px;font-weight:600;margin-bottom:3px;}
+.res-sub{font-size:12.5px;color:var(--muted);}
+.total-score{text-align:center;background:var(--paper2);border:1px solid var(--border);border-radius:10px;padding:14px 24px;flex-shrink:0;}
+.score-big{font-family:'Fraunces',serif;font-size:44px;font-weight:700;line-height:1;}
+.score-of{font-size:12px;color:var(--muted);margin-top:3px;}
+.score-lvl{display:inline-block;margin-top:5px;padding:3px 9px;border-radius:4px;font-size:10.5px;font-weight:600;font-family:'JetBrains Mono',monospace;}
+.lvl-exc{background:#e8f5ee;color:var(--green);}
+.lvl-bom{background:#e8f0f8;color:var(--blue);}
+.lvl-med{background:#fff8e8;color:var(--gold);}
+.lvl-ins{background:#fef0ea;color:var(--accent);}
+
+/* Score bars */
+.score-bars{display:flex;flex-direction:column;gap:12px;}
+.comp-bar{display:flex;flex-direction:column;gap:5px;}
+.comp-bar-hdr{display:flex;align-items:center;justify-content:space-between;}
+.comp-bar-name{font-size:12px;font-weight:600;}
+.comp-bar-pts{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);}
+.comp-bar-pts strong{color:var(--ink);}
+.bar-track{height:7px;background:var(--paper2);border-radius:4px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1);}
+.bf-0{background:#d4b89a;}.bf-40{background:#c0a060;}.bf-80{background:#82b090;}
+.bf-120{background:#5090d0;}.bf-160{background:linear-gradient(90deg,var(--accent),var(--gold));}
+.bf-200{background:linear-gradient(90deg,var(--green2),var(--green));}
+
+/* Comp detail cards */
+.comp-details{display:flex;flex-direction:column;gap:14px;margin-bottom:20px;}
+.comp-card{background:var(--paper);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 2px 16px rgba(13,13,20,.06);}
+.comp-card-hdr{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--border);background:var(--paper2);}
+.comp-num{width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:15px;font-weight:700;flex-shrink:0;}
+.cn1{background:#f5e8d0;color:#8b5e1a;}.cn2{background:#d0e0f5;color:#1a4080;}
+.cn3{background:#d0f0e0;color:#1a6040;}.cn4{background:#f0d0e8;color:#80205a;}.cn5{background:#e8d8f8;color:#503080;}
+.comp-card-info{flex:1;}
+.comp-card-info h3{font-size:13px;font-weight:700;margin-bottom:1px;}
+.comp-card-info p{font-size:11px;color:var(--muted);}
+.comp-score-badge{font-family:'Fraunces',serif;font-size:20px;font-weight:700;padding:5px 12px;border-radius:6px;white-space:nowrap;}
+.cs0{background:#f5ede5;color:#9b4520;}.cs40{background:#f5f0e0;color:#7a6020;}
+.cs80{background:#e8f5ee;color:#1a6b3a;}.cs120{background:#e0ecf8;color:#1a4080;}
+.cs160{background:#e8f0f8;color:#1a3d6b;}.cs200{background:linear-gradient(135deg,#e8f5ee,#d0f0e0);color:#155a2a;}
+.comp-card-body{padding:18px 22px;}
+.comp-feedback{font-size:13.5px;line-height:1.78;color:var(--ink);margin-bottom:12px;}
+.points-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+.point-item{flex:1;min-width:180px;padding:9px 13px;border-radius:7px;font-size:12px;line-height:1.6;}
+.point-pos{background:#f0faf4;border:1px solid #c0e8d0;color:#1a5530;}
+.point-pos::before{content:'✓ ';font-weight:700;}
+.point-neg{background:#fef4f0;border:1px solid #f0c8b8;color:#8b3018;}
+.point-neg::before{content:'⚠ ';font-weight:700;}
+
+/* Gen card */
+.gen-card{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:18px;box-shadow:0 2px 16px rgba(13,13,20,.06);}
+.gen-card h3{font-family:'Fraunces',serif;font-size:16px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:7px;}
+.gen-text{font-size:13.5px;line-height:1.8;color:var(--muted);}
+.gen-text p{margin-bottom:8px;}
+.gen-text strong{color:var(--ink);}
+.sug-list{display:flex;flex-direction:column;gap:9px;}
+.sug-item{display:flex;gap:11px;padding:11px 14px;background:var(--paper2);border:1px solid var(--border);border-radius:7px;font-size:13px;line-height:1.6;}
+.sug-n{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;flex-shrink:0;margin-top:1px;}
+.r-actions{display:flex;gap:10px;flex-wrap:wrap;padding:20px 0;border-top:1px solid var(--border);margin-top:6px;}
+.r-act-btn{padding:10px 20px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;font-family:'Plus Jakarta Sans',sans-serif;border:1px solid var(--border);}
+.r-act-primary{background:var(--ink);color:#fff;border-color:var(--ink);}
+.r-act-primary:hover{background:#2a2820;}
+.r-act-secondary{background:var(--paper);color:var(--ink);}
+.r-act-secondary:hover{background:var(--paper2);}
+
+/* ══════════════════════════════════════
+   GUIDE SECTION
+══════════════════════════════════════ */
+.guide-hdr{padding:8px 0 28px;}
+.guide-hdr h2{font-family:'Fraunces',serif;font-size:28px;font-weight:700;margin-bottom:6px;}
+.guide-hdr p{font-size:13.5px;color:var(--muted);}
+
+.guide-card{background:var(--paper);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 2px 16px rgba(13,13,20,.06);margin-bottom:16px;}
+.guide-card-hdr{display:flex;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid var(--border);}
+.guide-num{width:42px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:18px;flex-shrink:0;}
+.guide-card-body{padding:20px 24px;font-size:13.5px;line-height:1.8;color:var(--muted);}
+.guide-card-body p{margin-bottom:10px;}
+.guide-card-body strong{color:var(--ink);}
+.guide-card-body em{font-style:italic;}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:7px;margin-top:12px;}
+.guide-pts{background:var(--paper2);padding:8px 11px;border-radius:7px;font-size:12px;border:1px solid var(--border);}
+.guide-pts strong{color:var(--ink);}
+.guide-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+.guide-tag{padding:5px 12px;border-radius:5px;font-size:12px;font-weight:600;}
+
+/* Criteria rows inside guide */
+.criteria-row{display:flex;flex-direction:column;gap:8px;margin:14px 0;}
+.criteria-item{background:var(--paper2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--ink);line-height:1.65;}
+.criteria-item-title{font-weight:700;color:var(--ink);margin-bottom:4px;display:flex;align-items:center;gap:6px;}
+.criteria-score-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px;}
+.criteria-score-table th{background:var(--paper3);padding:7px 10px;text-align:left;font-weight:600;font-family:'JetBrains Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;border:1px solid var(--border);}
+.criteria-score-table td{padding:8px 10px;border:1px solid var(--border);line-height:1.55;}
+.criteria-score-table tr:nth-child(even) td{background:var(--paper2);}
+.criteria-score-table tr:last-child td{background:#e8f5ee;color:var(--green);font-weight:600;}
+
+/* Example essay boxes */
+.eg-box{background:linear-gradient(135deg,#f8f5ef,#f2ede5);border:1px solid var(--border2);border-radius:8px;padding:14px 16px;margin-top:10px;font-size:13px;line-height:1.75;color:var(--ink);font-style:italic;}
+.eg-label{font-family:'JetBrains Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px;font-style:normal;}
+
+/* ══════════════════════════════════════
+   REDAÇÕES NOTA 1000 SECTION
+══════════════════════════════════════ */
+.exemplar-card{background:var(--paper);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 2px 20px rgba(13,13,20,.07);margin-bottom:20px;}
+.exemplar-card-hdr{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--border);background:var(--paper2);flex-wrap:wrap;gap:10px;}
+.exemplar-info{flex:1;}
+.exemplar-year{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:4px;}
+.exemplar-theme{font-family:'Fraunces',serif;font-size:16px;font-weight:600;color:var(--ink);line-height:1.3;}
+.exemplar-score-badge{display:flex;flex-direction:column;align-items:center;background:linear-gradient(135deg,#e8f5ee,#d0f0e0);border:1px solid #b0d8c0;border-radius:10px;padding:10px 18px;flex-shrink:0;}
+.exemplar-score-num{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:#155a2a;line-height:1;}
+.exemplar-score-label{font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-top:2px;}
+.exemplar-body{padding:20px 24px;}
+.exemplar-tabs{display:flex;gap:5px;margin-bottom:16px;flex-wrap:wrap;}
+.exemplar-tab{padding:6px 13px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:none;color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;transition:.15s;}
+.exemplar-tab:hover{background:var(--paper2);color:var(--ink);}
+.exemplar-tab.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.exemplar-content{display:none;}
+.exemplar-content.active{display:block;}
+.essay-text{font-size:14px;line-height:2;color:var(--ink);background:var(--paper2);border-radius:8px;padding:20px 22px;border:1px solid var(--border);white-space:pre-wrap;}
+.essay-text p{margin-bottom:1em;}
+
+.analysis-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:16px;}
+.analysis-item{background:var(--paper2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;}
+.analysis-comp{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:4px;}
+.analysis-score{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--green);margin-bottom:2px;}
+.analysis-note{font-size:11.5px;color:var(--muted);line-height:1.5;}
+
+.highlight-list{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+.highlight-item{display:flex;gap:10px;font-size:13px;line-height:1.6;color:var(--ink);padding:10px 14px;background:var(--paper2);border-radius:7px;border:1px solid var(--border);}
+.highlight-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+
+.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px;}
+.lesson-item{background:linear-gradient(135deg,#fff9f2,#fff5ea);border:1px solid #e8d5b8;border-radius:8px;padding:12px 14px;}
+.lesson-num{font-family:'Fraunces',serif;font-size:24px;font-weight:700;color:var(--gold);margin-bottom:4px;}
+.lesson-text{font-size:12.5px;color:var(--ink);line-height:1.6;}
+
+/* Exemplar hero */
+.exemplar-hero{text-align:center;padding:36px 0 28px;border-bottom:1px solid var(--border);margin-bottom:32px;}
+.exemplar-hero h2{font-family:'Fraunces',serif;font-size:32px;font-weight:700;letter-spacing:-.8px;margin-bottom:8px;}
+.exemplar-hero h2 em{font-style:italic;color:var(--accent);}
+.exemplar-hero p{font-size:14px;color:var(--muted);line-height:1.7;max-width:500px;margin:0 auto 18px;}
+.score-filter{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;}
+.score-filter-btn{padding:7px 16px;border-radius:100px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:none;color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;transition:.2s;}
+.score-filter-btn:hover{background:var(--paper2);color:var(--ink);}
+.score-filter-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+/* ══════════════════════════════════════
+   MOBILE
+══════════════════════════════════════ */
+@media(max-width:600px){
+  .r-header{padding:0 14px;}
+  .r-inner{padding:20px 14px 60px;}
+  .r-hero h1{font-size:30px;}
+  .res-header-top{flex-direction:column;}
+  .total-score{width:100%;}
+  .editor-textarea{padding:18px 16px;font-size:14px;}
+  .exemplar-card-hdr{flex-direction:column;align-items:flex-start;}
+  .exemplar-score-badge{flex-direction:row;gap:8px;align-items:center;width:100%;justify-content:center;}
+  .motiv-grid{grid-template-columns:1fr;}
+  .r-nav-btn{padding:6px 10px;font-size:12px;}
+  .r-logo{font-size:16px;}
+  .analysis-grid{grid-template-columns:1fr 1fr;}
+  .guide-card-hdr{flex-wrap:wrap;}
+  .criteria-score-table{font-size:11.5px;}
+}
+@media(max-width:400px){
+  .r-hero h1{font-size:26px;}
+  .analysis-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- HEADER -->
+  <div class="r-header">
+    <div class="r-logo"><em>Redação</em> Criador: Davi.dev</div>
+    <div class="r-nav">
+      <button class="r-nav-btn active" onclick="rShowSection('write',this)">✍ Escrever</button>
+      <button class="r-nav-btn" onclick="rShowSection('exemplares',this)">🏆 Notas 900+</button>
+      <button class="r-nav-btn" onclick="rShowSection('guide',this)">📋 Guia ENEM</button>
+    </div>
+  </div>
+
+  <div class="r-inner">
+
+    <!-- HERO (only shows on write section) -->
+    <div class="r-hero" id="rHero">
+      <div class="r-hero-tag">Correção com Inteligência Artificial</div>
+      <h1>Corrija sua <em>redação</em><br>como o ENEM avalia</h1>
+      <p>Gere um tema completo com textos motivadores reais, escreva e receba feedback detalhado nas 5 competências da Matriz de Referência.</p>
+      <div class="r-comp-pills">
+        <span class="r-comp-pill">C1 · Norma Culta</span>
+        <span class="r-comp-pill">C2 · Tema</span>
+        <span class="r-comp-pill">C3 · Argumentação</span>
+        <span class="r-comp-pill">C4 · Coesão</span>
+        <span class="r-comp-pill">C5 · Intervenção</span>
+      </div>
+    </div>
+
+    <!-- ══ WRITE SECTION ══ -->
+    <div class="r-section active" id="rSectionWrite">
+      <div class="theme-card">
+        <div class="theme-card-hdr">
+          <span class="theme-label">📌 Tema da Redação</span>
+          <button class="gen-btn" id="rGenBtn" onclick="rGenTheme()">
+            <span id="rGenIcon">✦</span> Gerar tema completo
+          </button>
+        </div>
+        <div class="theme-display" id="rThemeDisplay">
+          <div style="text-align:center;padding:20px 0;">
+            <div style="font-size:28px;margin-bottom:8px;">✦</div>
+            <p style="color:#9a9080;font-size:13.5px;">Clique em "Gerar tema completo" ou insira seu próprio tema abaixo</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:4px;">
+        <label style="display:block;font-size:11px;font-weight:600;color:var(--muted);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">ou insira seu próprio tema</label>
+      </div>
+      <div class="custom-theme-row">
+        <input type="text" id="rCustomTheme" placeholder="Ex: O impacto das redes sociais na saúde mental dos jovens brasileiros">
+        <button class="custom-theme-btn" onclick="rSetCustomTheme()">Usar →</button>
+      </div>
+
+      <div class="r-instructions">
+        <h3>📜 Instruções para a Redação ENEM</h3>
+        <ul>
+          <li><strong>Tipo:</strong> dissertativo-argumentativa em prosa</li>
+          <li><strong>Tamanho ideal:</strong> 26–30 linhas (~400 a 500 palavras). Mínimo: 7 linhas. Máximo: 30 linhas</li>
+          <li><strong>Estrutura:</strong> introdução (tese) + 2 parágrafos de desenvolvimento (argumentos) + conclusão (proposta)</li>
+          <li><strong>Proposta de intervenção:</strong> deve conter agente + ação + modo + finalidade + efeito (5 elementos para 200 pts)</li>
+          <li><strong>Cópia de textos motivadores:</strong> descontada automaticamente; use apenas como referência</li>
+          <li><strong>Pontuação máxima:</strong> 1000 pts (200 por competência × 5)</li>
+        </ul>
+      </div>
+
+      <div class="editor-wrap">
+        <div class="editor-toolbar">
+          <span class="editor-label">✍ Sua redação</span>
+          <span class="word-counter" id="rWordCount">0 palavras</span>
+        </div>
+        <textarea class="editor-textarea" id="rEssay"
+          placeholder="Escreva aqui sua redação dissertativo-argumentativa..."
+          oninput="rUpdateCounter()"></textarea>
+        <div class="editor-footer">
+          <span class="char-info" id="rCharInfo">0 caracteres</span>
+          <button class="submit-btn" id="rSubmitBtn" onclick="rSubmit()">
+            <span id="rSubmitIcon">✦</span>
+            <span id="rSubmitText">Corrigir Redação</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ EXEMPLARES SECTION ══ -->
+    <div class="r-section" id="rSectionExemplares">
+      <div class="exemplar-hero">
+        <h2>Redações <em>900+</em> para estudar</h2>
+        <p>Analise redações reais que tiraram notas máximas ou próximas disso no ENEM. Entenda o que as diferencia e aplique as mesmas técnicas.</p>
+        <div class="score-filter">
+          <button class="score-filter-btn active" onclick="filterExemplares('all',this)">Todas</button>
+          <button class="score-filter-btn" onclick="filterExemplares('1000',this)">⭐ Nota 1000</button>
+          <button class="score-filter-btn" onclick="filterExemplares('980',this)">Nota 980</button>
+          <button class="score-filter-btn" onclick="filterExemplares('960',this)">Nota 960+</button>
+        </div>
+      </div>
+      <div id="exemplaresContainer"></div>
+    </div>
+
+    <!-- ══ GUIDE SECTION ══ -->
+    <div class="r-section" id="rSectionGuide">
+      <div class="guide-hdr">
+        <h2>Guia das 5 Competências</h2>
+        <p>Entenda em profundidade como o ENEM avalia cada aspecto da sua redação e o que separa um 160 de um 200.</p>
+      </div>
+
+      <!-- C1 -->
+      <div class="guide-card">
+        <div class="guide-card-hdr" style="background:#fdf8f0;">
+          <div class="guide-num cn1">I</div>
+          <div>
+            <h3 style="font-size:14px;font-weight:700;">Competência 1 — Domínio da Norma Culta da Língua Portuguesa</h3>
+            <p style="font-size:11.5px;color:var(--muted);">Modalidade escrita formal: gramática, ortografia, pontuação</p>
+          </div>
+        </div>
+        <div class="guide-card-body">
+          <p>A C1 avalia se você domina a <strong>norma padrão escrita</strong> do português. Isso inclui ortografia, acentuação, concordância verbal e nominal, regência verbal e nominal, crase, pontuação e estrutura sintática das frases. <strong>Não se trata de proibir coloquialismo por preconceito</strong> — a redação ENEM exige o registro formal porque o texto se destina a um contexto público e institucional.</p>
+          <p><strong>O que os corretores observam:</strong> desvios graves (troca de letras que mudam o sentido, falta de acento que muda a leitura, concordância inexistente) pesam muito mais do que erros leves de vírgula. Uma redação com vocabulário sofisticado mas cheia de erros de concordância pode ficar em 80 ou 120 pontos.</p>
+          <div class="criteria-row">
+            <div class="criteria-item">
+              <div class="criteria-item-title">💡 Diferença entre 160 e 200</div>
+              Com 160 pontos: a redação apresenta bom domínio, mas ainda tem alguns desvios eventuais. Com 200: <strong>domínio pleno</strong>, sem desvios ou com desvios mínimos que não comprometem a leitura. A banca aceita até 1 ou 2 desvios levíssimos para manter o 200.
+            </div>
+            <div class="criteria-item">
+              <div class="criteria-item-title">⚠️ Erros que mais derrubam a nota</div>
+              Falta de acento diferencial (pôr/por, pé/pé), troca de "há" por "a" (tempo), ausência de concordância verbal com sujeito composto, vírgula separando sujeito de verbo, uso de "mim" como sujeito ("para mim fazer").
+            </div>
+          </div>
+          <div class="guide-grid">
+            <div class="guide-pts"><strong style="color:var(--red);">0 pts</strong> — Sem domínio / texto ilegível</div>
+            <div class="guide-pts"><strong>40 pts</strong> — Muitos desvios graves</div>
+            <div class="guide-pts"><strong>80 pts</strong> — Desvios recorrentes</div>
+            <div class="guide-pts"><strong>120 pts</strong> — Desvios medianos</div>
+            <div class="guide-pts"><strong>160 pts</strong> — Poucos desvios eventuais</div>
+            <div class="guide-pts"><strong style="color:var(--green);">200 pts</strong> — Domínio pleno</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C2 -->
+      <div class="guide-card">
+        <div class="guide-card-hdr" style="background:#f0f5fd;">
+          <div class="guide-num cn2">II</div>
+          <div>
+            <h3 style="font-size:14px;font-weight:700;">Competência 2 — Compreensão e Desenvolvimento do Tema</h3>
+            <p style="font-size:11.5px;color:var(--muted);">Compreender a proposta e aplicar repertório sociocultural legitimamente</p>
+          </div>
+        </div>
+        <div class="guide-card-body">
+          <p>A C2 é a competência mais temida: <strong>fuga ao tema zera todas as notas</strong>. Mas além de não fugir, você precisa <strong>demonstrar compreensão profunda</strong> do tema e <strong>usar repertório sociocultural legitimamente</strong> — dados, leis, autores, fatos históricos, conceitos filosóficos ou científicos que realmente se relacionem ao tema.</p>
+          <p><strong>O que é repertório sociocultural legítimo?</strong> É uma referência externa à sua experiência pessoal que agrega autoridade ao argumento. Pode ser: um filósofo (Rousseau, Foucault), um dado estatístico (IBGE, OMS), uma lei (Lei Maria da Penha, ECA), um fato histórico, uma obra literária ou artística. <strong>O repertório precisa estar corretamente atribuído</strong> — não invente dados ou autores.</p>
+          <div class="criteria-row">
+            <div class="criteria-item">
+              <div class="criteria-item-title">💡 Diferença entre 160 e 200</div>
+              Com 160: bom desenvolvimento do tema, repertório presente mas pode ser genérico ou pouco aprofundado. Com 200: <strong>desenvolvimento excelente</strong>, repertório <strong>pertinente e produtivo</strong> — ou seja, a referência realmente fundamenta o argumento, não é apenas decorativa.
+            </div>
+            <div class="criteria-item">
+              <div class="criteria-item-title">⚠️ Armadilhas comuns</div>
+              Tangenciar o tema (abordar algo próximo mas não o tema em si), usar repertório inventado ("segundo estudos..."), citar autor errado ("como dizia Darwin sobre a evolução social"), ou tratar o tema de forma superficial sem aprofundar a problematização.
+            </div>
+          </div>
+          <div class="eg-box">
+            <div class="eg-label">Exemplo de repertório legítimo e produtivo (C2 = 200)</div>
+            "Conforme aponta o sociólogo polonês Zygmunt Bauman em sua teoria da 'modernidade líquida', as relações humanas na contemporaneidade tornaram-se fluidas e instáveis, fenômeno que se intensifica com a mediação digital das redes sociais, contribuindo para o isolamento afetivo e os transtornos de ansiedade."
+          </div>
+          <div class="guide-grid" style="margin-top:14px;">
+            <div class="guide-pts"><strong style="color:var(--red);">0 pts</strong> — Fuga total ao tema</div>
+            <div class="guide-pts"><strong>40 pts</strong> — Tangenciamento grave</div>
+            <div class="guide-pts"><strong>80 pts</strong> — Abordagem insuficiente</div>
+            <div class="guide-pts"><strong>120 pts</strong> — Desenvolvimento mediano</div>
+            <div class="guide-pts"><strong>160 pts</strong> — Bom desenvolvimento</div>
+            <div class="guide-pts"><strong style="color:var(--green);">200 pts</strong> — Excelente + repertório legítimo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C3 -->
+      <div class="guide-card">
+        <div class="guide-card-hdr" style="background:#f0faf4;">
+          <div class="guide-num cn3">III</div>
+          <div>
+            <h3 style="font-size:14px;font-weight:700;">Competência 3 — Seleção e Organização das Informações</h3>
+            <p style="font-size:11.5px;color:var(--muted);">Selecionar, relacionar e organizar informações para defender um ponto de vista</p>
+          </div>
+        </div>
+        <div class="guide-card-body">
+          <p>A C3 avalia a <strong>qualidade do raciocínio argumentativo</strong>: você consegue apresentar uma tese clara, desenvolvê-la com argumentos consistentes e manter a <strong>progressão lógica</strong> das ideias do início ao fim? Não basta ter informações corretas — elas precisam estar organizadas de forma que cada parágrafo avance a argumentação.</p>
+          <p><strong>Estrutura ideal para 200 pontos:</strong></p>
+          <div class="criteria-row">
+            <div class="criteria-item">
+              <div class="criteria-item-title">§1 — Introdução: tese + contextualização</div>
+              Apresente o problema, contextualize historicamente ou conceitualmente, e formule uma tese clara (sua posição sobre o tema). Evite começar com "Desde os primórdios da humanidade...".
+            </div>
+            <div class="criteria-item">
+              <div class="criteria-item-title">§2 — 1º Desenvolvimento: argumento + dado/exemplo</div>
+              Um argumento central bem desenvolvido, sustentado por repertório legítimo. Cada parágrafo deve ter: <strong>tópico frasal → desenvolvimento → conclusão parcial</strong>.
+            </div>
+            <div class="criteria-item">
+              <div class="criteria-item-title">§3 — 2º Desenvolvimento: argumento complementar</div>
+              Segundo argumento que amplifica ou aprofunda o primeiro. Use operadores de causa-consequência, contraste ou adição para criar progressão.
+            </div>
+            <div class="criteria-item">
+              <div class="criteria-item-title">§4 — Conclusão: síntese + proposta</div>
+              Retome a tese (sem copiar), sintetize os argumentos e apresente a proposta de intervenção completa (C5).
+            </div>
+          </div>
+          <div class="guide-grid" style="margin-top:14px;">
+            <div class="guide-pts"><strong style="color:var(--red);">0 pts</strong> — Sem progressão</div>
+            <div class="guide-pts"><strong>40 pts</strong> — Argumentação precária</div>
+            <div class="guide-pts"><strong>80 pts</strong> — Argumentos fracos/incompletos</div>
+            <div class="guide-pts"><strong>120 pts</strong> — Argumentação mediana</div>
+            <div class="guide-pts"><strong>160 pts</strong> — Boa argumentação</div>
+            <div class="guide-pts"><strong style="color:var(--green);">200 pts</strong> — Argumentação consistente + progressão</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C4 -->
+      <div class="guide-card">
+        <div class="guide-card-hdr" style="background:#fdf0f8;">
+          <div class="guide-num cn4">IV</div>
+          <div>
+            <h3 style="font-size:14px;font-weight:700;">Competência 4 — Coesão Textual</h3>
+            <p style="font-size:11.5px;color:var(--muted);">Mecanismos linguísticos para construir a argumentação com coesão e coerência</p>
+          </div>
+        </div>
+        <div class="guide-card-body">
+          <p>A C4 avalia o uso de <strong>mecanismos de coesão referencial e sequencial</strong>. Coesão referencial é retomar termos sem repetição (pronomes, sinônimos, hiperonimos). Coesão sequencial é conectar as ideias com operadores lógicos que mostrem a relação entre elas.</p>
+          <p><strong>Operadores argumentativos mais valorizados:</strong></p>
+          <div class="criteria-row">
+            <div class="criteria-item">
+              <div class="criteria-item-title">➕ Adição / Intensificação</div>
+              além disso, ademais, outrossim, não só... mas também, ainda, igualmente, do mesmo modo
+            </div>
+            <div class="criteria-item">
+              <div class="criteria-item-title">↔️ Contraste / Concessão</div>
+              entretanto, contudo, todavia, no entanto, embora, ainda que, apesar de, por outro lado, conquanto
+            </div>
+            <div class="criteria-item">
+              <div class="criteria-item-title">🔗 Causa / Consequência</div>
+              portanto, logo, assim, por conseguinte, visto que, uma vez que, pois, haja vista, dado que, em virtude disso
+            </div>
+            <div class="criteria-item">
+              <div class="criteria-item-title">💡 Diferença entre 160 e 200</div>
+              Com 160: usa conectivos variados, mas pode haver ruptura de coesão em algum ponto. Com 200: <strong>articulação excelente</strong> durante todo o texto, sem repetições desnecessárias, com uso de retomadas pronominais e variação lexical consistente.
+            </div>
+          </div>
+          <div class="eg-box" style="margin-top:12px;">
+            <div class="eg-label">Coesão fraca vs. coesão forte</div>
+            <strong>Fraca:</strong> "O Brasil tem muitos problemas. O Brasil precisa de políticas públicas. As políticas públicas são importantes."<br><br>
+            <strong>Forte:</strong> "O Brasil enfrenta sérias lacunas sociais; para superá-las, contudo, faz-se necessária a implementação de políticas públicas efetivas, que historicamente têm demonstrado seu valor na redução das desigualdades."
+          </div>
+          <div class="guide-grid" style="margin-top:14px;">
+            <div class="guide-pts"><strong style="color:var(--red);">0 pts</strong> — Sem coesão</div>
+            <div class="guide-pts"><strong>40 pts</strong> — Coesão precária</div>
+            <div class="guide-pts"><strong>80 pts</strong> — Coesão insuficiente</div>
+            <div class="guide-pts"><strong>120 pts</strong> — Coesão mediana</div>
+            <div class="guide-pts"><strong>160 pts</strong> — Boa coesão</div>
+            <div class="guide-pts"><strong style="color:var(--green);">200 pts</strong> — Articulação excelente</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C5 -->
+      <div class="guide-card">
+        <div class="guide-card-hdr" style="background:#f5f0fd;">
+          <div class="guide-num cn5">V</div>
+          <div>
+            <h3 style="font-size:14px;font-weight:700;">Competência 5 — Proposta de Intervenção</h3>
+            <p style="font-size:11.5px;color:var(--muted);">Elaborar proposta de intervenção social, respeitando os direitos humanos</p>
+          </div>
+        </div>
+        <div class="guide-card-body">
+          <p>A C5 é a <strong>mais mecânica</strong> das competências: você precisa propor uma solução concreta para o problema discutido, com exatamente <strong>5 elementos</strong>. A proposta deve ser viável, detalhada e, obrigatoriamente, respeitar os direitos humanos (propostas que violem direitos humanos zeram a redação inteira).</p>
+          <div class="guide-tags" style="margin-bottom:16px;">
+            <span class="guide-tag" style="background:#e8d8f8;color:#503080;">① Agente — Quem?</span>
+            <span class="guide-tag" style="background:#e8d8f8;color:#503080;">② Ação — O quê?</span>
+            <span class="guide-tag" style="background:#e8d8f8;color:#503080;">③ Modo — Como?</span>
+            <span class="guide-tag" style="background:#e8d8f8;color:#503080;">④ Finalidade — Para quê?</span>
+            <span class="guide-tag" style="background:#e8d8f8;color:#503080;">⑤ Efeito — Resultado</span>
+          </div>
+          <div class="eg-box">
+            <div class="eg-label">Exemplo de proposta com 200 pontos — Tema: Saúde Mental dos Jovens</div>
+            "Diante disso, o <strong>Ministério da Saúde</strong> <em>(agente)</em> deve <strong>implementar programas de saúde mental nas escolas públicas</strong> <em>(ação)</em>, por meio de <strong>parcerias com universidades federais para capacitar professores e oferecer atendimento psicológico gratuito</strong> <em>(modo)</em>, a fim de <strong>identificar precocemente transtornos de ansiedade e depressão</strong> <em>(finalidade)</em>, contribuindo assim para a <strong>redução do abandono escolar e o desenvolvimento integral dos estudantes</strong> <em>(efeito)</em>."
+          </div>
+          <div class="criteria-row" style="margin-top:14px;">
+            <div class="criteria-item">
+              <div class="criteria-item-title">⚠️ Por que as propostas perdem pontos</div>
+              Agente vago ("a sociedade deveria..."), falta de modo detalhado ("através de campanhas"), proposta desconectada do tema desenvolvido, ausência de finalidade ou efeito explícitos, ou proposta que viola direitos humanos.
+            </div>
+            <div class="criteria-item">
+              <div class="criteria-item-title">💡 Agentes mais usados em propostas nota 200</div>
+              Governo federal/estadual/municipal (com ministério específico), escola/sistema educacional, mídia/veículos de comunicação, empresas/setor privado, ONGs/sociedade civil, famílias. <strong>Evite "a sociedade" — é vago demais.</strong>
+            </div>
+          </div>
+          <div class="guide-grid" style="margin-top:14px;">
+            <div class="guide-pts"><strong style="color:var(--red);">0 pts</strong> — Sem proposta / viola DH</div>
+            <div class="guide-pts"><strong>40 pts</strong> — Proposta vaga, 1 elemento</div>
+            <div class="guide-pts"><strong>80 pts</strong> — 2-3 elementos básicos</div>
+            <div class="guide-pts"><strong>120 pts</strong> — 3-4 elementos</div>
+            <div class="guide-pts"><strong>160 pts</strong> — 4-5 elementos, mas superficial</div>
+            <div class="guide-pts"><strong style="color:var(--green);">200 pts</strong> — 5 elementos, detalhada e articulada</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /guide -->
+
+    <!-- LOADING -->
+    <div class="r-loading" id="rLoading">
+      <div class="r-loading-circle"></div>
+      <div class="r-loading-title">Corrigindo sua redação…</div>
+      <div class="r-loading-sub">A IA está analisando cada competência do ENEM</div>
+      <div class="r-steps">
+        <div class="r-step" id="rst1"><span class="step-dot"></span>Analisando norma culta (C1)</div>
+        <div class="r-step" id="rst2"><span class="step-dot"></span>Verificando domínio do tema (C2)</div>
+        <div class="r-step" id="rst3"><span class="step-dot"></span>Avaliando argumentação (C3)</div>
+        <div class="r-step" id="rst4"><span class="step-dot"></span>Checando coesão textual (C4)</div>
+        <div class="r-step" id="rst5"><span class="step-dot"></span>Analisando proposta (C5)</div>
+        <div class="r-step" id="rst6"><span class="step-dot"></span>Calculando nota final</div>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="r-result" id="rResult">
+      <div class="res-header">
+        <div class="res-header-top">
+          <div><div class="res-title">Resultado da Correção</div><div class="res-sub" id="rResTheme">—</div></div>
+          <div class="total-score">
+            <div class="score-big" id="rTotal">0</div>
+            <div class="score-of">de 1000 pontos</div>
+            <div class="score-lvl" id="rLevel">—</div>
+          </div>
+        </div>
+        <div class="score-bars" id="rScoreBars"></div>
+      </div>
+      <div class="comp-details" id="rCompDetails"></div>
+      <div class="gen-card" id="rGenCard">
+        <h3><span>💬</span> Feedback Geral</h3>
+        <div class="gen-text" id="rGenText"></div>
+      </div>
+      <div class="gen-card">
+        <h3><span>🎯</span> Sugestões de Melhoria</h3>
+        <div class="sug-list" id="rSugList"></div>
+      </div>
+      <div class="r-actions">
+        <button class="r-act-btn r-act-primary" onclick="rReset()">✍ Nova redação</button>
+        <button class="r-act-btn r-act-secondary" onclick="rGenThemeAndReset()">✦ Novo tema</button>
+        <button class="r-act-btn r-act-secondary" onclick="rShowSection('exemplares', document.querySelector('.r-nav-btn:nth-child(2)'))">🏆 Ver redações nota 1000</button>
+      </div>
+    </div>
+
+  </div><!-- /r-inner -->
+</div><!-- /page-wrap -->
+
+<script>
+// ════════════════════════════════════════
+//  EXEMPLARES DATA
+// ════════════════════════════════════════
+const EXEMPLARES = [
+  {
+    id: 'e1',
+    year: 'ENEM 2023',
+    theme: 'Desafios para o enfrentamento da invisibilidade do trabalho de cuidado realizado pela mulher no Brasil',
+    score: 1000,
+    scores: {c1:200,c2:200,c3:200,c4:200,c5:200},
+    essay: `Na obra "O Segundo Sexo", Simone de Beauvoir afirma que "não se nasce mulher, torna-se". Essa premissa evidencia o processo histórico de socialização que impõe às mulheres papéis de cuidado como se fossem naturais, invisibilizando o trabalho doméstico e emocional que sustenta a sociedade. No Brasil, essa realidade se manifesta em dados alarmantes e estruturas desiguais que precisam ser urgentemente combatidas.
+
+Segundo o IBGE, mulheres dedicam, em média, 21,3 horas semanais a afazeres domésticos não remunerados, enquanto os homens dedicam 10,9 horas. Esse desequilíbrio, longe de ser natural, reflete uma divisão sexual do trabalho construída historicamente que atribui ao feminino as responsabilidades de cuidar dos filhos, dos idosos e do lar. Como resultado, mulheres têm menor participação no mercado formal de trabalho, recebem salários inferiores e acumulam dupla — ou tripla — jornada, fenômeno denominado pelos estudiosos de gênero como "trabalho invisível".
+
+Além disso, a pandemia de COVID-19 escancarou e aprofundou essa desigualdade: com escolas fechadas e serviços de apoio suspensos, as mulheres assumiram ainda mais responsabilidades domésticas, muitas delas abandonando empregos ou reduzindo jornadas para cuidar de filhos e familiares. Dados do PNAD Contínua de 2021 revelam que a taxa de desemprego feminina cresceu proporcionalmente mais do que a masculina nesse período, demonstrando como a invisibilidade do trabalho de cuidado se converte em exclusão econômica concreta.
+
+Portanto, para enfrentar essa invisibilidade estrutural, o Estado brasileiro deve implementar políticas públicas de valorização do trabalho de cuidado, por meio da regulamentação e remuneração do trabalho doméstico não pago e da ampliação de equipamentos públicos como creches e centros de atendimento a idosos em tempo integral, a fim de redistribuir socialmente o trabalho de cuidado e liberar as mulheres para participar plenamente do mercado de trabalho e da vida pública, reduzindo assim as desigualdades de gênero e promovendo uma sociedade mais justa e equânime.`,
+    highlights: [
+      { icon: '📚', text: 'Abertura com citação direta de Simone de Beauvoir, usada de forma produtiva — fundamenta o argumento central, não é ornamental.' },
+      { icon: '📊', text: 'Dois dados quantitativos (IBGE e PNAD) com fontes corretas, tornando a argumentação objetiva e verificável.' },
+      { icon: '🔗', text: 'Progressão lógica clara: premissa filosófica → dado estatístico → aprofundamento com pandemia → proposta de solução.' },
+      { icon: '✍️', text: 'Proposta de intervenção com todos os 5 elementos: Estado (agente), regulamentação + creches (ação), expansão de equipamentos públicos (modo), redistribuir trabalho de cuidado (finalidade), reduzir desigualdades (efeito).' },
+      { icon: '🎯', text: 'Uso de terminologia especializada ("divisão sexual do trabalho", "trabalho invisível") que demonstra domínio do tema.' },
+    ],
+    lessons: [
+      { num: '01', text: 'Cite filósofos ou teóricos que a banca conhece — Beauvoir, Foucault, Bourdieu têm altíssimo reconhecimento.' },
+      { num: '02', text: 'Todo dado precisa de fonte. "Segundo o IBGE" ou "de acordo com o PNAD" é suficiente.' },
+      { num: '03', text: 'Conecte o argumento 2 ao argumento 1 com um operador de adição/aprofundamento ("Além disso, a pandemia...").' },
+      { num: '04', text: 'A proposta deve ser escrita em uma frase longa e completa, com todos os 5 elementos marcados.' },
+    ]
+  },
+  {
+    id: 'e2',
+    year: 'ENEM 2022',
+    theme: 'Desafios para a valorização de comunidades e povos tradicionais no Brasil',
+    score: 1000,
+    scores: {c1:200,c2:200,c3:200,c4:200,c5:200},
+    essay: `O antropólogo Claude Lévi-Strauss, ao analisar culturas indígenas na Amazônia, concluiu que a diversidade cultural não representa atraso, mas riqueza. Apesar disso, no Brasil, comunidades e povos tradicionais — indígenas, quilombolas, ribeirinhos, quebradeiras de coco e pescadores artesanais — enfrentam um processo histórico de invisibilização e exclusão que ameaça tanto sua sobrevivência quanto o próprio patrimônio cultural do país.
+
+O primeiro desafio para a valorização dessas comunidades reside na ausência de representatividade política e nos ataques ao direito territorial. Segundo a FUNAI, mais de 80% das terras indígenas demarcadas sofrem alguma forma de invasão por garimpeiros, madeireiros ou grileiros. Sem território, esses povos perdem não apenas seu modo de vida, mas o acervo de conhecimentos sobre biodiversidade, medicina natural e técnicas agrícolas sustentáveis acumulados por séculos — saberes que a ONU reconhece como essenciais para o enfrentamento das mudanças climáticas.
+
+Um segundo obstáculo é o apagamento histórico-cultural promovido pelo sistema educacional hegemônico. A Lei 11.645/2008, que torna obrigatório o ensino de história e cultura indígena e afro-brasileira nas escolas, ainda é amplamente descumprida, perpetuando o etnocentrismo e a hierarquização das culturas. Essa lacuna impede que os jovens brasileiros, inclusive os das próprias comunidades, reconheçam nesses saberes um patrimônio vivo e legítimo.
+
+Diante desse quadro, o Governo Federal deve intensificar a demarcação e a proteção das terras tradicionais, por meio do fortalecimento das agências indigenistas e da criminalização efetiva dos invasores, a fim de garantir o território como condição básica para a sobrevivência cultural dessas comunidades e, assim, preservar a pluralidade identitária do Brasil e os conhecimentos ancestrais que beneficiam toda a humanidade.`,
+    highlights: [
+      { icon: '🌍', text: 'Repertório interdisciplinar: antropólogo (Lévi-Strauss) + dado da FUNAI + legislação (Lei 11.645) + ONU — diversidade de fontes que impressiona corretores.' },
+      { icon: '🏗️', text: 'Dois parágrafos de desenvolvimento com estrutura tópico frasal → desenvolvimento → conclusão parcial, mostrando domínio da C3.' },
+      { icon: '⚖️', text: 'Referência correta à lei com número e ano (Lei 11.645/2008) — demonstra pesquisa e seriedade.' },
+      { icon: '🔄', text: 'Cada argumento aprofunda o anterior: primeiro território, depois educação — progressão crescente de escala (do local para o sistêmico).' },
+    ],
+    lessons: [
+      { num: '01', text: 'Cite leis com número e ano quando pertinente — é repertório legítimo e específico, muito valorizado.' },
+      { num: '02', text: 'Tópico frasal claro no início de cada parágrafo de desenvolvimento ("O primeiro desafio...", "Um segundo obstáculo...").' },
+      { num: '03', text: 'Use marcadores de progressão temporal/lógica para que o correto perceba a estrutura: "O primeiro...", "Um segundo...".' },
+      { num: '04', text: 'Conecte o problema local ao contexto global para ampliar o impacto ("saberes que a ONU reconhece como essenciais...").' },
+    ]
+  },
+  {
+    id: 'e3',
+    year: 'ENEM 2019',
+    theme: 'Democratização do acesso ao cinema no Brasil',
+    score: 980,
+    scores: {c1:200,c2:200,c3:200,c4:200,c5:160},
+    essay: `O crítico de cinema Roger Ebert dizia que "o cinema é o único grande veículo de arte verdadeiramente democrático". Paradoxalmente, no Brasil, o acesso a essa forma de arte permanece extremamente desigual: o país tem apenas 3,5 salas de cinema por 100 mil habitantes — média muito abaixo dos países desenvolvidos —, concentradas majoritariamente em shoppings centers das regiões Sudeste e Sul. Essa realidade configura uma grave violação ao direito cultural previsto na Constituição Federal de 1988.
+
+A concentração geográfica das salas de cinema é o primeiro obstáculo estrutural. Segundo dados do ANCINE, 43% dos municípios brasileiros não possuem nenhuma sala de cinema, e 80% do faturamento nacional concentra-se em apenas três estados: São Paulo, Rio de Janeiro e Minas Gerais. Em regiões como o Norte e Nordeste, o acesso ao cinema é privilégio de poucos, o que aprofunda o fosso cultural entre as diferentes regiões do país e priva populações inteiras de uma forma fundamental de expressão artística e de construção identitária.
+
+Além da barreira geográfica, há a barreira econômica: o preço médio de um ingresso de cinema no Brasil é de R$ 30, valor que representa mais de 10% do salário mínimo diário de muitos trabalhadores. Esse dado, combinado com a localização predominante em shoppings — espaços que já funcionam como filtros socioeconômicos —, faz com que o cinema se torne um entretenimento de luxo, inacessível para a maioria da população de baixa renda, contrariando seu potencial democrático.
+
+Portanto, o Ministério da Cultura deve ampliar os incentivos fiscais para a construção de salas de cinema em municípios de pequeno e médio porte, especialmente no Norte e Nordeste, por meio de parcerias público-privadas e da criação de cinemas itinerantes e comunitários, com o objetivo de democratizar o acesso à cultura cinematográfica e estimular a produção audiovisual nacional, promovendo assim a inclusão cultural e o fortalecimento da identidade brasileira.`,
+    highlights: [
+      { icon: '💬', text: 'Citação de abertura do crítico Roger Ebert usada de forma dialética (paradoxalmente) — cria tensão que conduz o argumento.' },
+      { icon: '📈', text: 'Dado preciso: "43% dos municípios" e "80% do faturamento em três estados" com fonte (ANCINE) — alta precisão argumentativa.' },
+      { icon: '💰', text: 'Argumento econômico no §3 é específico e calculado: "R$ 30 representa mais de 10% do salário mínimo diário" — transforma dado em argumento.' },
+      { icon: '⚠️', text: 'A proposta perdeu 40 pontos (ficou em 160) por não detalhar suficientemente o "modo" — "cinemas itinerantes" ficou vago.' },
+    ],
+    lessons: [
+      { num: '01', text: 'Transforme dados brutos em argumentos: não basta dizer que o ingresso custa R$ 30, calcule o impacto relativo ao salário.' },
+      { num: '02', text: 'A proposta precisa de modo BEM detalhado — "parcerias público-privadas" é genérico; especifique como essas parcerias funcionariam.' },
+      { num: '03', text: 'Use a estrutura dialética na abertura: "X diz que... Paradoxalmente..." cria dinamismo e mostra domínio crítico.' },
+      { num: '04', text: 'Base constitucional é repertório forte: citar o artigo 215 da CF/88 (direito à cultura) valida juridicamente o argumento.' },
+    ]
+  },
+  {
+    id: 'e4',
+    year: 'ENEM 2017',
+    theme: 'Desafios para a formação educacional de surdos no Brasil',
+    score: 960,
+    scores: {c1:200,c2:200,c3:200,c4:160,c5:200},
+    essay: `O filósofo John Dewey, ao defender que "educação não é preparação para a vida, educação é a própria vida", antecipou o entendimento contemporâneo de que o acesso ao ensino é direito fundamental e não privilégio. No Brasil, entretanto, esse direito é sistematicamente negado aos surdos, que enfrentam barreiras linguísticas, pedagógicas e estruturais que comprometem seu desenvolvimento pleno e sua inclusão social.
+
+O principal desafio é a insuficiência de profissionais qualificados em Língua Brasileira de Sinais (Libras). Embora a Lei 10.436/2002 reconheça a Libras como língua oficial das comunidades surdas e o Decreto 5.626/2005 estabeleça a obrigatoriedade de intérpretes nas instituições de ensino, dados do MEC revelam que apenas 25% das escolas públicas com alunos surdos dispõem de intérpretes em tempo integral. Essa lacuna impede que o surdo acesse o conhecimento em sua língua materna, gerando exclusão dentro do próprio espaço supostamente inclusivo.
+
+Agrava esse quadro o fato de que os materiais didáticos raramente são produzidos em formatos acessíveis à comunidade surda. O currículo hegemônico, construído sobre a primazia do português oral e escrito, não contempla a experiência visual e gestual dos surdos, tratando sua diferença linguística como déficit a ser corrigido, e não como especificidade a ser respeitada. Essa visão oralista, herdada de uma concepção histórica de deficiência como anormalidade, perpetua a exclusão.
+
+Diante disso, o Ministério da Educação deve reformular a política nacional de formação docente, tornando obrigatória a disciplina de Libras em todos os cursos de licenciatura e pedagogia, com carga horária ampliada e estágio supervisionado com comunidades surdas, a fim de formar professores capazes de atuar em salas inclusivas de forma efetiva, garantindo assim o pleno exercício do direito à educação previsto no artigo 205 da Constituição Federal de 1988.`,
+    highlights: [
+      { icon: '⚖️', text: 'Repertório jurídico exemplar: Lei 10.436/2002 + Decreto 5.626/2005 + Art. 205 CF/88 — três referências legais pertinentes e corretas.' },
+      { icon: '🔍', text: 'Argumentação que aprofunda de causa para contexto histórico: primeiro a falta de intérpretes, depois a raiz ideológica (visão oralista).' },
+      { icon: '📝', text: 'A proposta recebeu 200 pontos por ser extremamente específica: Libras nos cursos de licenciatura + carga horária + estágio supervisionado.' },
+      { icon: '⚠️', text: 'Perdeu 40 pontos em C4 por alguns deslizes na coesão referencial — retomadas pronominais insuficientes no §3.' },
+    ],
+    lessons: [
+      { num: '01', text: 'Se o tema envolve legislação, cite as leis específicas — mostra pesquisa e valida o argumento juridicamente.' },
+      { num: '02', text: 'Aprofunde o argumento além do sintoma: vá para a causa histórica ou ideológica (aqui, "visão oralista herdada...").' },
+      { num: '03', text: 'Quanto mais específica a proposta, mais pontos em C5. Detalhe a ação com etapas ("carga horária ampliada e estágio...").' },
+      { num: '04', text: 'Revise pronomes: "sua", "sua", "seu" repetidos podem criar ambiguidade sobre o referente — varie com sinônimos.' },
+    ]
+  },
+];
+
+// ════════════════════════════════════════
+//  FALLBACK TEMAS (offline)
+// ════════════════════════════════════════
+const R_FALLBACK = [
+  {
+    title: "O impacto das fake news na democracia brasileira",
+    area: "Ciências Humanas", tags: ["Política","Tecnologia","Democracia"],
+    context: "A desinformação digital ameaça processos eleitorais e a coesão social no Brasil. O país ocupa posição entre os mais afetados globalmente pela circulação de notícias falsas, especialmente em períodos eleitorais.",
+    motivation_texts: [
+      { type: "Dado Estatístico", text: "Segundo estudo do Reuters Institute (2023), o Brasil é o 4º país do mundo em que mais pessoas acreditam em fake news, com 56% dos entrevistados afirmando ter dificuldade em distinguir notícias verdadeiras de falsas nas redes sociais.", source: "Reuters Institute Digital News Report, 2023" },
+      { type: "Contexto Histórico", text: "A desinformação não é fenômeno novo: panfletos falsos foram usados na Segunda Guerra Mundial para desestabilizar governos. No entanto, a velocidade do compartilhamento digital amplificou exponencialmente seu alcance, tornando a verificação cada vez mais difícil.", source: "Adaptado de contexto histórico" },
+      { type: "Perspectiva Jurídica", text: "O Tribunal Superior Eleitoral (TSE) criou o Programa de Enfrentamento à Desinformação e firmou parceria com plataformas digitais para remoção de conteúdos falsos. Contudo, especialistas apontam que a velocidade da disseminação supera a capacidade de moderação.", source: "TSE — Programa de Enfrentamento à Desinformação" }
+    ],
+    angles: ["Ângulo tecnológico: algoritmos que priorizam engajamento sobre veracidade","Ângulo político: uso estratégico de desinformação por atores políticos","Ângulo educacional: letramento midiático como solução estrutural","Ângulo jurídico: regulação das plataformas digitais"]
+  },
+  {
+    title: "Desafios para a inclusão de pessoas com deficiência no mercado de trabalho",
+    area: "Direitos Humanos", tags: ["Inclusão","Trabalho","Acessibilidade"],
+    context: "Apesar da Lei de Cotas (Lei 8.213/1991), que reserva de 2% a 5% das vagas de empresas com mais de 100 funcionários para pessoas com deficiência, a inclusão real ainda encontra barreiras estruturais, culturais e de capacitação.",
+    motivation_texts: [
+      { type: "Dado Estatístico", text: "Dados do IBGE (2022) mostram que apenas 28,3% das pessoas com deficiência em idade ativa estão empregadas, contra 66,3% das pessoas sem deficiência — uma diferença de quase 40 pontos percentuais que evidencia a exclusão sistemática desse grupo.", source: "IBGE — Pesquisa Nacional de Saúde, 2022" },
+      { type: "Contexto Legal", text: "A Lei Brasileira de Inclusão (Lei 13.146/2015), conhecida como Estatuto da Pessoa com Deficiência, representou um avanço ao estabelecer o modelo social de deficiência — segundo o qual a deficiência não é um atributo do indivíduo, mas o resultado de barreiras que a sociedade impõe a pessoas com impedimentos.", source: "Lei 13.146/2015 — Estatuto da Pessoa com Deficiência" },
+      { type: "Perspectiva Social", text: "Pesquisa do Instituto Ethos aponta que 75% das empresas brasileiras nunca realizaram treinamento voltado para a diversidade e inclusão de pessoas com deficiência, e apenas 12% contam com um programa estruturado de inclusão além do mero cumprimento da cota legal.", source: "Instituto Ethos — Perfil Social das Empresas Brasileiras" }
+    ],
+    angles: ["Barreiras arquitetônicas e digitais que impedem o acesso","Preconceito e capacitismo no ambiente de trabalho","Insuficiência da fiscalização da Lei de Cotas","Necessidade de capacitação profissional específica"]
+  },
+  {
+    title: "O papel do Estado na garantia de saúde mental para a população brasileira",
+    area: "Saúde Pública", tags: ["Saúde","Políticas Públicas","SUS"],
+    context: "O Brasil enfrenta uma crise silenciosa de saúde mental: é o país com maior prevalência de ansiedade do mundo e o 5º em casos de depressão, segundo a OMS. A pandemia de COVID-19 intensificou esse quadro, revelando lacunas profundas no sistema público de saúde.",
+    motivation_texts: [
+      { type: "Dado da OMS", text: "O Brasil tem apenas 3,18 psiquiatras por 100 mil habitantes, abaixo da recomendação mínima da Organização Mundial da Saúde de 3 profissionais por 100 mil. Além disso, os transtornos de ansiedade afetam 9,3% da população brasileira — a maior prevalência do mundo.", source: "OMS — Relatório Mundial de Saúde Mental, 2022" },
+      { type: "Impacto Econômico", text: "A Fiocruz estima que os transtornos mentais custam ao Brasil cerca de R$ 4 bilhões por ano em afastamentos do trabalho, internações e tratamentos. Apesar disso, o investimento federal em saúde mental representa menos de 2% do orçamento total do SUS.", source: "Fiocruz — Relatório de Saúde Mental no Brasil" },
+      { type: "Contexto Histórico", text: "A Reforma Psiquiátrica Brasileira, consolidada pela Lei 10.216/2001, representou avanço ao substituir os manicômios por uma rede de atenção comunitária (CAPS — Centros de Atenção Psicossocial). No entanto, essa rede ainda é insuficiente: o Brasil tem apenas 2.500 CAPS para atender 215 milhões de habitantes.", source: "Ministério da Saúde — Rede de Atenção Psicossocial" }
+    ],
+    angles: ["Subfinanciamento do SUS para saúde mental","Estigma social que impede pessoas de buscar ajuda","Desigualdade de acesso entre regiões e classes sociais","Impacto das redes sociais na saúde mental dos jovens"]
+  },
+  {
+    title: "A violência contra a mulher no Brasil e os caminhos para sua superação",
+    area: "Direitos Humanos", tags: ["Gênero","Violência","Feminicídio"],
+    context: "O Brasil registra um dos maiores índices de feminicídio do mundo. Mesmo após mais de 15 anos da Lei Maria da Penha (Lei 11.340/2006), considerada uma das legislações mais avançadas do mundo, os índices de violência doméstica permanecem alarmantes.",
+    motivation_texts: [
+      { type: "Dado Alarmante", text: "Segundo o 17º Anuário Brasileiro de Segurança Pública (2023), uma mulher é vítima de violência física a cada 3 minutos no Brasil. Em 2022, foram registrados 1.437 feminicídios — média de 4 mortes por dia. O número representa aumento de 1,7% em relação ao ano anterior.", source: "Anuário Brasileiro de Segurança Pública, 2023" },
+      { type: "Análise Sociológica", text: "A socióloga Heleieth Saffioti, pioneira nos estudos de gênero no Brasil, demonstrou que a violência contra a mulher não é um fenômeno individual ou passional, mas estrutural: resultado de uma sociedade patriarcal que historicamente subordinou o feminino ao masculino, naturalizando o controle masculino sobre o corpo e a vida das mulheres.", source: "SAFFIOTI, H. Gênero, Patriarcado, Violência. São Paulo: Perseu Abramo, 2004" },
+      { type: "Obstáculo Estrutural", text: "Pesquisa do IPEA revela que o ciclo de violência e a dependência econômica são os principais fatores que impedem mulheres de deixar relacionamentos abusivos. Apenas 1 em cada 5 casos de violência doméstica chega ao conhecimento das autoridades, indicando subnotificação sistêmica.", source: "IPEA — Atlas da Violência, 2023" }
+    ],
+    angles: ["Dependência econômica como barreira para sair de relacionamentos abusivos","Insuficiência das delegacias da mulher e casas-abrigo","Cultura do machismo e naturalização da violência","Impacto da violência doméstica sobre filhos e crianças"]
+  },
+  {
+    title: "Os efeitos do desmatamento sobre comunidades tradicionais brasileiras",
+    area: "Meio Ambiente", tags: ["Amazônia","Direitos Indígenas","Desmatamento"],
+    context: "O desmatamento da Amazônia atingiu 11.568 km² em 2022, segundo o INPE. Esse processo não afeta apenas o clima global, mas destrói diretamente os territórios e os modos de vida de povos indígenas, quilombolas e comunidades ribeirinhas.",
+    motivation_texts: [
+      { type: "Dado do INPE", text: "O Brasil perdeu mais de 10.000 km² de floresta amazônica em 2022, equivalente a sete vezes a cidade de São Paulo. O garimpo ilegal, especialmente em terras yanomami, contaminou rios com mercúrio, intoxicou populações e provocou uma crise humanitária denunciada internacionalmente.", source: "INPE — Taxa de Desmatamento da Amazônia, 2022" },
+      { type: "Perspectiva Indígena", text: "O cacique yanomami Davi Kopenawa, em 'A Queda do Céu' (obra escrita com o antropólogo Bruce Albert), descreve a floresta como um ser vivo cujos 'espíritos' garantem o equilíbrio do mundo. Para os povos da floresta, o desmatamento não é apenas perda ambiental, mas destruição de cosmologias inteiras e do próprio sentido da existência.", source: "KOPENAWA, D.; ALBERT, B. A Queda do Céu. São Paulo: Companhia das Letras, 2015" },
+      { type: "Impacto na Biodiversidade", text: "A Amazônia abriga 10% de toda a biodiversidade do planeta e regula o ciclo das chuvas em toda a América do Sul — o chamado 'rio voador'. Cientistas alertam que a floresta se aproxima de um ponto de inflexão: se 25% dela for destruída, pode entrar em processo irreversível de savanização, com impactos catastróficos no clima global.", source: "Científicos da INPA e da Universidade de Exeter" }
+    ],
+    angles: ["Garimpo ilegal como vetor de violência e contaminação","Direito ao território como condição para sobrevivência cultural","Papel do Brasil nas negociações climáticas internacionais","Conflito entre desenvolvimento econômico e preservação ambiental"]
+  },
+];
+
+// ════════════════════════════════════════
+//  SECTION CONTROL
+// ════════════════════════════════════════
+function rShowSection(id, btn) {
+  document.querySelectorAll('.r-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.r-nav-btn').forEach(b => b.classList.remove('active'));
+  const secId = 'rSection' + id.charAt(0).toUpperCase() + id.slice(1);
+  const sec = document.getElementById(secId);
+  if (sec) sec.classList.add('active');
+  if (btn) btn.classList.add('active');
+  // Hide/show hero
+  const hero = document.getElementById('rHero');
+  if (hero) hero.style.display = (id === 'write') ? '' : 'none';
+  // Hide result and loading when switching
+  if (id !== 'write') {
+    document.getElementById('rResult')?.classList.remove('show');
+    document.getElementById('rLoading')?.classList.remove('show');
+  }
+  // Render exemplares if needed
+  if (id === 'exemplares') renderExemplares('all');
+  window.scrollTo(0,0);
+}
+
+// ════════════════════════════════════════
+//  EXEMPLARES
+// ════════════════════════════════════════
+let currentFilter = 'all';
+function filterExemplares(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.score-filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderExemplares(filter);
+}
+
+function renderExemplares(filter) {
+  const container = document.getElementById('exemplaresContainer');
+  if (!container) return;
+  let list = EXEMPLARES;
+  if (filter === '1000') list = EXEMPLARES.filter(e => e.score === 1000);
+  else if (filter === '980') list = EXEMPLARES.filter(e => e.score === 980);
+  else if (filter === '960') list = EXEMPLARES.filter(e => e.score >= 960);
+  container.innerHTML = list.map(e => buildExemplarCard(e)).join('');
+}
+
+function buildExemplarCard(e) {
+  const cNames = ['C1','C2','C3','C4','C5'];
+  const analysisItems = Object.entries(e.scores).map(([k,v],i) =>
+    `<div class="analysis-item">
+      <div class="analysis-comp">${cNames[i]} — ${['Norma Culta','Tema','Argumentação','Coesão','Proposta'][i]}</div>
+      <div class="analysis-score" style="color:${v===200?'var(--green)':v>=160?'var(--blue)':'var(--gold)'};">${v}</div>
+      <div class="analysis-note">${v===200?'Domínio pleno':v>=160?'Bom domínio':'Bom — pode melhorar'}</div>
+    </div>`
+  ).join('');
+
+  const highlights = e.highlights.map(h =>
+    `<div class="highlight-item"><span class="highlight-icon">${h.icon}</span><span>${h.text}</span></div>`
+  ).join('');
+
+  const lessons = e.lessons.map(l =>
+    `<div class="lesson-item"><div class="lesson-num">${l.num}</div><div class="lesson-text">${l.text}</div></div>`
+  ).join('');
+
+  const paragraphs = e.essay.split('\n\n').map(p => `<p>${p}</p>`).join('');
+
+  return `<div class="exemplar-card" data-score="${e.score}">
+    <div class="exemplar-card-hdr">
+      <div class="exemplar-info">
+        <div class="exemplar-year">${e.year}</div>
+        <div class="exemplar-theme">${e.theme}</div>
+      </div>
+      <div class="exemplar-score-badge">
+        <div class="exemplar-score-num">${e.score}</div>
+        <div class="exemplar-score-label">pontos</div>
+      </div>
+    </div>
+    <div class="exemplar-body">
+      <div class="exemplar-tabs">
+        <button class="exemplar-tab active" onclick="switchExemplarTab('${e.id}','essay',this)">📝 Redação</button>
+        <button class="exemplar-tab" onclick="switchExemplarTab('${e.id}','analysis',this)">📊 Análise</button>
+        <button class="exemplar-tab" onclick="switchExemplarTab('${e.id}','lessons',this)">💡 Lições</button>
+      </div>
+      <div class="exemplar-content active" id="${e.id}-essay">
+        <div class="essay-text">${paragraphs}</div>
+      </div>
+      <div class="exemplar-content" id="${e.id}-analysis">
+        <div class="analysis-grid">${analysisItems}</div>
+        <div class="highlight-list">${highlights}</div>
+      </div>
+      <div class="exemplar-content" id="${e.id}-lessons">
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px;line-height:1.7;">O que aprender com essa redação e aplicar nas suas próprias:</p>
+        <div class="lesson-grid">${lessons}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function switchExemplarTab(essayId, tab, btn) {
+  const card = btn.closest('.exemplar-card');
+  card.querySelectorAll('.exemplar-tab').forEach(t => t.classList.remove('active'));
+  card.querySelectorAll('.exemplar-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(essayId + '-' + tab)?.classList.add('active');
+}
+
+// ════════════════════════════════════════
+//  THEME GENERATION
+// ════════════════════════════════════════
+let rCurrentTheme = '';
+
+function rUpdateCounter() {
+  const text = document.getElementById('rEssay').value.trim();
+  const words = text ? text.split(/\s+/).filter(w => w).length : 0;
+  const counter = document.getElementById('rWordCount');
+  counter.textContent = `${words} palavras`;
+  counter.className = 'word-counter' + (words === 0 ? '' : words < 100 ? ' bad' : words < 250 ? ' warn' : words <= 450 ? ' ok' : ' warn');
+  document.getElementById('rCharInfo').textContent = `${text.length} caracteres · ~${Math.ceil(words / 13)} linhas`;
+}
+
+async function rGenTheme() {
+  const btn = document.getElementById('rGenBtn');
+  const icon = document.getElementById('rGenIcon');
+  btn.disabled = true;
+  icon.textContent = '⟳';
+  icon.className = 'spin';
+  document.getElementById('rThemeDisplay').innerHTML = `<div style="padding:16px 0"><div class="skeleton" style="height:24px;width:65%;margin-bottom:10px;"></div><div class="skeleton" style="height:14px;width:90%;margin-bottom:6px;"></div><div class="skeleton" style="height:14px;width:75%;margin-bottom:12px;"></div><div class="skeleton" style="height:14px;width:80%;margin-bottom:6px;"></div><div class="skeleton" style="height:14px;width:60%;"></div></div>`;
+
+  const prompt = `Gere um tema de redação dissertativo-argumentativa no estilo ENEM 2023-2024. Responda SOMENTE com JSON válido, sem markdown, sem texto extra:
+{
+  "title": "título completo do tema",
+  "area": "área do conhecimento",
+  "tags": ["tag1","tag2","tag3"],
+  "context": "2-3 frases de contextualização histórica ou social do tema, explicando por que é relevante atualmente",
+  "motivation_texts": [
+    {"type":"Dado Estatístico","text":"dado com números reais e fonte","source":"Fonte — Instituição, Ano"},
+    {"type":"Perspectiva Teórica","text":"visão de um filósofo, sociólogo ou teórico relevante","source":"Autor — Obra ou contexto"},
+    {"type":"Contexto Social","text":"situação concreta que exemplifica o problema","source":"Fonte contextual"}
+  ],
+  "angles": ["possível ângulo de abordagem 1","possível ângulo 2","possível ângulo 3","possível ângulo 4"]
+}
+
+Temas sugeridos para variar (escolha um diferente a cada chamada): desigualdade racial, saúde mental jovens, trabalho informal, crise climática, povos indígenas, violência contra a mulher, inteligência artificial, evasão escolar, saneamento básico, mobilidade urbana, reforma tributária, segurança alimentar, refugiados, idosos na sociedade, inclusão digital.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, messages: [{ role: 'user', content: prompt }] })
+    });
+    const data = await res.json();
+    const text = data.content?.find(b => b.type === 'text')?.text || '';
+    const obj = JSON.parse(text.replace(/```json|```/g, '').trim());
+    rCurrentTheme = obj.title;
+    rRenderTheme(obj);
+  } catch (e) {
+    const fb = R_FALLBACK[Math.floor(Math.random() * R_FALLBACK.length)];
+    rCurrentTheme = fb.title;
+    rRenderTheme(fb);
+  } finally {
+    btn.disabled = false;
+    icon.className = '';
+    icon.textContent = '✦';
+  }
+}
+
+function rRenderTheme(obj) {
+  const motivs = obj.motivation_texts || [];
+  const angles = obj.angles || [];
+  const motivHtml = motivs.length ? `
+    <div style="margin-top:16px;">
+      <div class="motiv-section-title">📄 Textos Motivadores</div>
+      <div class="motiv-grid">
+        ${motivs.map(m => `
+          <div class="motiv-box">
+            <div class="motiv-type">${m.type || 'Texto'}</div>
+            ${m.text}
+            ${m.source ? `<div class="motiv-source">${m.source}</div>` : ''}
+          </div>`).join('')}
+      </div>
+    </div>` : '';
+
+  const anglesHtml = angles.length ? `
+    <div class="angle-box">
+      <div class="angle-box-title">💡 Possíveis ângulos de abordagem</div>
+      <div class="angle-list">
+        ${angles.map(a => `<div class="angle-item">${a}</div>`).join('')}
+      </div>
+    </div>` : '';
+
+  document.getElementById('rThemeDisplay').innerHTML = `
+    <div class="theme-tags">${['<span class="theme-tag">' + obj.area + '</span>', ...(obj.tags||[]).map(t => '<span class="theme-tag">'+t+'</span>')].join('')}</div>
+    <div class="theme-title" style="margin-top:8px;">${obj.title}</div>
+    <div class="theme-context">${obj.context}</div>
+    ${motivHtml}
+    ${anglesHtml}`;
+}
+
+function rSetCustomTheme() {
+  const val = document.getElementById('rCustomTheme').value.trim();
+  if (!val) return;
+  rCurrentTheme = val;
+  document.getElementById('rThemeDisplay').innerHTML = `
+    <div class="theme-tags"><span class="theme-tag">Tema personalizado</span></div>
+    <div class="theme-title" style="margin-top:8px;">${val}</div>
+    <div class="theme-context" style="margin-top:4px;">✓ Tema definido. Escreva sua redação abaixo.</div>`;
+  document.getElementById('rCustomTheme').value = '';
+}
+
+// ════════════════════════════════════════
+//  SUBMISSION & CORRECTION
+// ════════════════════════════════════════
+async function rSubmit() {
+  const text = document.getElementById('rEssay').value.trim();
+  if (!text || text.length < 50) { alert('Por favor, escreva sua redação antes de corrigir.'); return; }
+  if (!rCurrentTheme) { if (!confirm('Nenhum tema definido. Continuar assim mesmo?')) return; rCurrentTheme = 'Tema não especificado'; }
+
+  const btn = document.getElementById('rSubmitBtn');
+  btn.disabled = true;
+  document.getElementById('rSubmitIcon').textContent = '⟳';
+  document.getElementById('rSubmitIcon').className = 'spin';
+  document.getElementById('rSubmitText').textContent = 'Analisando…';
+
+  document.getElementById('rSectionWrite').style.display = 'none';
+  document.getElementById('rResult').classList.remove('show');
+  document.getElementById('rLoading').classList.add('show');
+  window.scrollTo(0, 0);
+
+  const delays = [0,700,1400,2100,2800,3500];
+  delays.forEach((d,i) => setTimeout(() => {
+    if (i > 0) document.getElementById('rst'+i).className = 'r-step done';
+    document.getElementById('rst'+(i+1)).className = 'r-step active';
+  }, d));
+
+  const prompt = `Você é um corretor especialista de redações do ENEM. Corrija usando exatamente os critérios da Matriz de Referência do ENEM.
+
+TEMA: "${rCurrentTheme}"
+
+REDAÇÃO:
+${text}
+
+Responda SOMENTE com JSON válido, sem markdown:
+{"total":<0-1000>,"competencias":[{"numero":1,"nome":"Domínio da Norma Culta da Língua Portuguesa","descricao":"Domínio da modalidade escrita formal","nota":<0,40,80,120,160,200>,"nivel":"<nível>","feedback":"<3-5 frases detalhadas>","positivos":["<p1>","<p2>"],"negativos":["<n1>","<n2>"]},{"numero":2,"nome":"Compreensão da Proposta e Aplicação de Conceitos","descricao":"Compreender a proposta e aplicar conceitos das áreas do conhecimento","nota":<nota>,"nivel":"<nível>","feedback":"<análise>","positivos":["<p>"],"negativos":["<n>"]},{"numero":3,"nome":"Seleção, Relação e Organização das Informações","descricao":"Selecionar e organizar informações para defender ponto de vista","nota":<nota>,"nivel":"<nível>","feedback":"<análise>","positivos":["<p>"],"negativos":["<n>"]},{"numero":4,"nome":"Conhecimento dos Mecanismos Linguísticos","descricao":"Construir argumentação com mecanismos de coesão","nota":<nota>,"nivel":"<nível>","feedback":"<análise>","positivos":["<p>"],"negativos":["<n>"]},{"numero":5,"nome":"Elaboração de Proposta de Intervenção","descricao":"Elaborar proposta respeitando direitos humanos","nota":<nota>,"nivel":"<nível>","feedback":"<análise detalhada dos 5 elementos: agente, ação, modo, finalidade, efeito>","positivos":["<p>"],"negativos":["<n>"]}],"feedback_geral":"<4-6 frases>","sugestoes":["<s1>","<s2>","<s3>","<s4>"]}`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 2000, messages: [{ role: 'user', content: prompt }] })
+    });
+    const data = await res.json();
+    const raw = data.content?.find(b => b.type === 'text')?.text || '';
+    const result = JSON.parse(raw.replace(/```json|```/g, '').trim());
+    setTimeout(() => rShowResult(result), 600);
+  } catch (e) {
+    document.getElementById('rLoading').classList.remove('show');
+    document.getElementById('rSectionWrite').style.display = 'block';
+    btn.disabled = false;
+    document.getElementById('rSubmitIcon').className = '';
+    document.getElementById('rSubmitIcon').textContent = '✦';
+    document.getElementById('rSubmitText').textContent = 'Corrigir Redação';
+    alert('Erro ao corrigir. Verifique sua conexão e tente novamente.\n' + e.message);
+  }
+}
+
+function rShowResult(data) {
+  document.getElementById('rLoading').classList.remove('show');
+  const total = data.total || (data.competencias||[]).reduce((s,c) => s+c.nota, 0);
+  const comps = data.competencias || [];
+
+  document.getElementById('rResTheme').textContent = 'Tema: ' + rCurrentTheme;
+  document.getElementById('rTotal').textContent = total;
+
+  const lvl = document.getElementById('rLevel');
+  if (total >= 900){ lvl.textContent='Excelente'; lvl.className='score-lvl lvl-exc'; }
+  else if (total >= 700){ lvl.textContent='Muito Bom'; lvl.className='score-lvl lvl-bom'; }
+  else if (total >= 500){ lvl.textContent='Regular'; lvl.className='score-lvl lvl-med'; }
+  else { lvl.textContent='Precisa Melhorar'; lvl.className='score-lvl lvl-ins'; }
+
+  const cNames = ['C1 — Norma Culta','C2 — Desenvolvimento','C3 — Argumentação','C4 — Coesão','C5 — Proposta'];
+  document.getElementById('rScoreBars').innerHTML = comps.map((c,i) =>
+    `<div class="comp-bar"><div class="comp-bar-hdr"><span class="comp-bar-name">${cNames[i]||'C'+(i+1)}</span><span class="comp-bar-pts"><strong>${c.nota}</strong>/200 — ${c.nivel||''}</span></div><div class="bar-track"><div class="bar-fill bf-${c.nota}" style="width:0%" data-w="${(c.nota/200*100)}%"></div></div></div>`
+  ).join('');
+  setTimeout(() => document.querySelectorAll('#rScoreBars .bar-fill').forEach(el => el.style.width = el.dataset.w), 100);
+
+  const nums = ['cn1','cn2','cn3','cn4','cn5'], labels = ['I','II','III','IV','V'];
+  document.getElementById('rCompDetails').innerHTML = comps.map((c,i) =>
+    `<div class="comp-card">
+      <div class="comp-card-hdr">
+        <div class="comp-num ${nums[i]}">${labels[i]}</div>
+        <div class="comp-card-info"><h3>Competência ${c.numero} — ${c.nome}</h3><p>${c.descricao}</p></div>
+        <div class="comp-score-badge cs${c.nota}">${c.nota} pts</div>
+      </div>
+      <div class="comp-card-body">
+        <div class="comp-feedback">${c.feedback}</div>
+        <div class="points-row">
+          ${(c.positivos||[]).slice(0,2).map(p=>`<div class="point-item point-pos">${p}</div>`).join('')}
+          ${(c.negativos||[]).slice(0,2).map(n=>`<div class="point-item point-neg">${n}</div>`).join('')}
+        </div>
+      </div>
+    </div>`
+  ).join('');
+
+  document.getElementById('rGenText').innerHTML = `<p>${data.feedback_geral||''}</p>`;
+  document.getElementById('rSugList').innerHTML = (data.sugestoes||[]).map((s,i) =>
+    `<div class="sug-item"><span class="sug-n">${i+1}</span><span>${s}</span></div>`
+  ).join('');
+
+  document.getElementById('rResult').classList.add('show');
+  window.scrollTo(0, 0);
+
+  const btn = document.getElementById('rSubmitBtn');
+  btn.disabled = false;
+  document.getElementById('rSubmitIcon').className = '';
+  document.getElementById('rSubmitIcon').textContent = '✦';
+  document.getElementById('rSubmitText').textContent = 'Corrigir Redação';
+}
+
+function rReset() {
+  document.getElementById('rResult').classList.remove('show');
+  document.getElementById('rLoading').classList.remove('show');
+  document.getElementById('rSectionWrite').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function rGenThemeAndReset() {
+  rReset();
+  setTimeout(rGenTheme, 200);
+}
+</script>
+</body>
+</html>
